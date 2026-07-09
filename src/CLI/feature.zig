@@ -29,21 +29,43 @@ const Feature = struct {
     }
 
     pub fn help(self: *const Feature) void {
-        std.debug.print("Usage: {s} [options] [params]\n", .{self.name});
-        std.debug.print("Description: {s}\n", .{self.description});
+        std.debug.print("Usage: {s} ", .{self.name});
+        if (self.params.len > 0) {
+            std.debug.print(" [params]");
+        }
+        if (self.options.len > 0) {
+            std.debug.print(" [options]");
+        }
+        std.debug.print("\nDescription: {s}\n", .{self.description});
 
+        std.debug.print("\n\n");
+
+        std.debug.print("Options: \n");
         for (self.options) |opt| {
             opt.help();
         }
 
+        std.debug.print("\n\n");
+
+        std.debug.print("Params: \n");
         for (self.params) |param| {
             param.help();
         }
     }
 
-    // todo finish this
-    pub fn addParam(self: *const Feature, param: *Param) void {
-        _ = self;
+    // todo finish these
+    pub fn addParam(self: *const Feature, param: *Param) !void {
         _ = param;
+
+        errdefer self.deinit();
+    }
+
+    pub fn addOption(self: *const Feature, opt: *Option) !void {
+        _ = self;
+        _ = opt;
+    }
+
+    pub fn process(self: *const Feature) void {
+        _ = self;
     }
 };
